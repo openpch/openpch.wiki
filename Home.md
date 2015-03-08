@@ -23,5 +23,26 @@ To initially download the source into the current directory, issue the following
 ```bash
 git clone https://github.com/openpch/openpch.git
 ```
-
 The Git repository can be viewed online at: https://github.com/openpch/openpch
+
+## Directory structure
+
+OpenPCH consists of a set of layers containing build instructions. This meta data is used by BitBake to download and compile source code and to assemble installable software packages.
+
+Currently, these layers are used, ordered by priority from highest to lowest:
+
+    meta-pch-bsp
+    meta-openpch
+    meta-openembedded/meta-oe
+    meta-openembedded/meta-filesystems
+    meta-openembedded/meta-initramfs
+    meta-openembedded/meta-multimedia
+    meta-openembedded/meta-networking
+    meta-openembedded/meta-ruby
+    openembedded-core/meta
+
+If a recipe for the same package exists in multiple layers, then the higher priority layer takes precedence over the lower priority layer.
+
+For example, if libmad_0.15.1b.bb existed in both meta-openembedded and openembedded-core, the recipe in meta-openembedded would be used, because openembedded-core has lower priority.
+
+NOTE: This would still be true even if the version of libmad in openembeded-core was higher than the version in meta-openembedded, unless PREFERRED_VERSION_libmad was set to the version in openembedded-core. There is currently no way to prefer a version of a lower priority layer, if the same version is present in a higher priority layer. 
