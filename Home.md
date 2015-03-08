@@ -31,7 +31,7 @@ For the impatient:
 MACHINE=c200 make
 source bitbake.env
 cd build/c200
-bitbake bash
+bitbake busybox bash python
 ```
 If this command fails, prerequisites my be missing. 
 
