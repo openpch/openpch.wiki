@@ -16,3 +16,12 @@ Product name 	Environment variable
 C200            MACHINE=c200
 </pre>
 
+## Obtaining the source code
+OpenPCH uses the Git version control system. To obtain the source code, it is required to install Git. See http://git-scm.com/.
+
+To initially download the source into the current directory, issue the following command:
+```bash
+git clone https://github.com/openpch/openpch.git
+```
+
+The Git repository can be viewed online at: https://github.com/openpch/openpch
