@@ -25,6 +25,16 @@ git clone https://github.com/openpch/openpch.git
 ```
 The Git repository can be viewed online at: https://github.com/openpch/openpch
 
+## Quick start
+For the impatient:
+```bash
+MACHINE=c200 make
+source bitbake.env
+cd build/c200
+bitbake bash
+```
+If this command fails, prerequisites my be missing. 
+
 ## Directory structure
 
 OpenPCH consists of a set of layers containing build instructions. This meta data is used by BitBake to download and compile source code and to assemble installable software packages.
