@@ -8,3 +8,11 @@ The current version, OpenPCH 1.0.0, is based on the Yocto Project, release 1.5.1
 
 ## Target audience
 Developers familiar with previous versions of OpenDreambox or OpenEmbedded in general.
+
+## Supported products
+The current version includes support for the following products:
+<pre>
+Product name 	Environment variable  
+C200            MACHINE=c200
+</pre>
+
