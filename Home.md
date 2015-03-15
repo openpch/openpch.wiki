@@ -77,3 +77,18 @@ This directory contains:
 The directory meta-pch-bsp contains Board Support Packages (BSP) for the supported PopcornHours models. This includes:
 * Machine specific overrides
 * The Linux kernel
+
+# Further readings
+The Yocto Project Reference Manual: https://www.yoctoproject.org/docs/1.5.1/ref-manual/ref-manual.html
+
+# Prerequisites
+## Required software
+
+The OpenEmbedded project provides a general list of prerequisites for many Linux distributions and also for some other operating systems.  
+http://www.openembedded.org/wiki/Getting_started#Required_software
+
+It is highly recommended to use Linux to build OpenPCH. In theory, any recent distribution will do, but not many distributions have been verified to build OpenPCH without errors. Tested distributions include:
+
+* Fedora 17 ”Beefy Miracle” [i386, amd64]
+* Debian 7.6 ”Wheezy” [i386, amd64]
+* Ubuntu 14.04.1 LTS ”Trusty Tahr” [amd64]
