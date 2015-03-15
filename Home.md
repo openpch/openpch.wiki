@@ -9,7 +9,7 @@ The current version, OpenPCH 1.0.0, is based on the Yocto Project, release 1.5.1
 ## Target audience
 Developers familiar with previous versions of OpenDreambox or OpenEmbedded in general.
 
-## Supported products
+## <a name="supported_products"></a>Supported products
 The current version includes support for the following products:
 <pre>
 Product name 	Environment variable  
@@ -66,7 +66,7 @@ The latest changes to these Git repositories can be seen at:
 http://git.openembedded.org/openembedded-core/log/?h=dora  
 http://git.openembedded.org/meta-openembedded/log/?h=dora  
 
-### meta-opendreambox
+### meta-openpch
 This directory contains:
 * Recipes for packages written specifically for the OpenPCH distribution
 * Modifications to recipes from OpenEmbedded
@@ -92,3 +92,33 @@ It is highly recommended to use Linux to build OpenPCH. In theory, any recent di
 * Fedora 17 ”Beefy Miracle” [i386, amd64]
 * Debian 7.6 ”Wheezy” [i386, amd64]
 * Ubuntu 14.04.1 LTS ”Trusty Tahr” [amd64]
+
+# Building OpenDreambox
+
+In the top level directory, there is a Makefile, which is used to set up build directories and to fetch or update all used repositories. The Makefile can be influenced by environment variables, either by specifing them on the command-line or by storing them in a file called conf/make.conf. It is not recommended to edit the Makefile directly in order to avoid conflicts with future updates.
+
+When the Makefile is run for the first time, the following steps will be executed:
+
+    * Creation of configuration files
+        * bitbake.env
+        * conf/openpch.conf
+        * build/${MACHINE}/conf/bitbake.conf
+        * build/${MACHINE}/conf/bblayers.conf
+        * build/${MACHINE}/conf/local.conf
+    * Update or checkout of Git repositories
+        * OpenPCH
+        * BitBake
+        * OpenEmbedded
+
+## Makefile targets
+Run `make help` to get a list of targets of the top level Makefile, together with a brief description.
+
+## Configuration variables
+`BB_NUMBER_THREADS`  
+Controls how many BitBake tasks may run at a time. Defaults to the number of cores available on the build system.
+
+`MACHINE`  
+Controls the target machine to build packages for. See [supported_products](#supported_products) for a list of supported products.
+
+`PARALLEL_MAKE`  
+Controls how many processes per recipe make may use. Defaults to the number of cores available on the build system. 
