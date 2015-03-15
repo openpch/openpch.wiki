@@ -125,8 +125,47 @@ Controls how many processes per recipe make may use. Defaults to the number of c
 
 ## Adding custom layers
 It is possible to add custom layers to the build system. This can be done globally and per machine. To add a layer globally, edit conf/bblayers-ext.conf. To add a machine-specific layer, edit conf/bblayers-${MACHINE}-ext.conf. Assuming that an additional layer is available at ${HOME}/custom-layer, the entry to add to the file will look like this:
-  BBLAYERS =+ "${HOME}/custom-layer"
+
+    BBLAYERS =+ "${HOME}/custom-layer"
 
 ## Adding custom options
 It is possible to tweak a lot more options than those used by the Makefile by editing conf/local-ext.conf or conf/local-${MACHINE}-ext.conf.
 
+In general, any variable in OpenEmbedded that uses weak assignment (?=) may be overridden from these files.
+
+The following sections list some commonly used options.
+
+### INHERIT
+
+INHERIT specifies bbclasses to include from a configuration file. Usually, this variable gets appended to by using the += operator.
+
+The OpenPCH distribution automatically appends "buildhistory recipe_sanity" to INHERIT.
+
+Default: INHERIT = ""
+
+Some examples:
+
+Remove temporary files of previous versions of a recipe before a newer version gets built:
+
+    INHERIT += "rm_old_work"
+
+## Setting up a build directory
+
+To set up a build directory for e.g. c200 run make MACHINE=c200. If MACHINE=c200 has been set in conf/make.conf (default), you can simply run make with no arguments instead. This will create and initialize the directory build/c200.
+
+## Building a package
+
+To build a single package, BitBake has to be used directly. First, the environment has to be set up, in order to make BitBake available to the shell. This can be done with the following command:
+```bash
+source bitbake.env
+```
+
+BitBake must be run from the machine’s build directory. For c200 run:
+```bash
+cd build/c200
+```
+
+In order to build openssh, run:
+```bash
+bitbake openssh
+``` 
