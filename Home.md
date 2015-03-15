@@ -55,4 +55,25 @@ If a recipe for the same package exists in multiple layers, then the higher prio
 
 For example, if libmad_0.15.1b.bb existed in both meta-openembedded and openembedded-core, the recipe in meta-openembedded would be used, because openembedded-core has lower priority.
 
-NOTE: This would still be true even if the version of libmad in openembeded-core was higher than the version in meta-openembedded, unless PREFERRED_VERSION_libmad was set to the version in openembedded-core. There is currently no way to prefer a version of a lower priority layer, if the same version is present in a higher priority layer. 
+NOTE: This would still be true even if the version of libmad in openembeded-core was higher than the version in meta-openembedded, unless PREFERRED_VERSION_libmad was set to the version in openembedded-core. There is currently no way to prefer a version of a lower priority layer, if the same version is present in a higher priority layer.
+
+### openembedded-core and meta-openembedded
+These directories contain copies of Git repositories from git.openembedded.org, including the OpenEmbedded-Core layer and the (Meta-)OpenEmbedded layers. They get created automatically when building the distribution for the first time.
+
+Throughout this document, the combination of these directories will be referred to as OpenEmbedded.
+
+The latest changes to these Git repositories can be seen at:  
+http://git.openembedded.org/openembedded-core/log/?h=dora  
+http://git.openembedded.org/meta-openembedded/log/?h=dora  
+
+### meta-opendreambox
+This directory contains:
+* Recipes for packages written specifically for the OpenPCH distribution
+* Modifications to recipes from OpenEmbedded
+* Recipes for software versions older than those available from OpenEmbedded
+* Recipes for software versions newer than those available from OpenEmbedded
+
+### meta-pch-bsp
+The directory meta-pch-bsp contains Board Support Packages (BSP) for the supported PopcornHours models. This includes:
+* Machine specific overrides
+* The Linux kernel
