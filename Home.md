@@ -12,8 +12,8 @@ Developers familiar with previous versions of OpenDreambox or OpenEmbedded in ge
 ## <a name="supported_products"></a>Supported products
 The current version includes support for the following products:
 <pre>
-Product name 	Environment variable  
-C200            MACHINE=c200
+Product name    Environment variable    Kernel          LibC  
+C200            MACHINE=c200            linux-2.6.22    eglibc-2.17
 </pre>
 
 ## Obtaining the source code
