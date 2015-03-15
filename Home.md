@@ -154,18 +154,34 @@ Remove temporary files of previous versions of a recipe before a newer version g
 To set up a build directory for e.g. c200 run make MACHINE=c200. If MACHINE=c200 has been set in conf/make.conf (default), you can simply run make with no arguments instead. This will create and initialize the directory build/c200.
 
 ## Building a package
-
 To build a single package, BitBake has to be used directly. First, the environment has to be set up, in order to make BitBake available to the shell. This can be done with the following command:
 ```bash
 source bitbake.env
 ```
-
 BitBake must be run from the machine’s build directory. For c200 run:
 ```bash
 cd build/c200
 ```
-
 In order to build openssh, run:
 ```bash
 bitbake openssh
 ``` 
+# Development hints
+## Cross-compilation of external software
+
+OpenPCH provides a script called cross-compile.env. Once run, the script will create the following commands (shell aliases), aiming to ease cross-compilation of external source trees:
+
+    oe_autoreconf - Calls OE’s version of autoreconf. Useful for projects based on GNU autotools.
+    oe_runconf - Calls ./configure with parameters suitable for OE. Useful for projects based on GNU autotools.
+    oe_runmake - Calls make with parameters suitable for OE. Useful for projects based on GNU autotools or GNU make.
+    oe_env - Useful to execute arbitrary commands in the OE environment (e.g. oe_env env).
+    oe_setenv - Exports the OE environment to the currently running shell session.
+
+The script needs to know the target machine, which can be one of the supported products (see [supported_products](#supported_products). Because the script adds aliases to your currently running shell session, it has to be invoked using source or . (the dot operator), e.g.:
+```bash
+source cross-compile.env c200
+```
+The script may be called from any location, but must reside inside the OpenDreambox Git tree. You may want to create a symlink to cross-compile.env somewhere in your PATH.
+
+## Coding style
+Run `scripts/do_stylize.sh` on new recipes to ensure proper coding style. 
