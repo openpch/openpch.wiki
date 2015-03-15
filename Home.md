@@ -121,4 +121,12 @@ Controls how many BitBake tasks may run at a time. Defaults to the number of cor
 Controls the target machine to build packages for. See [supported_products](#supported_products) for a list of supported products.
 
 `PARALLEL_MAKE`  
-Controls how many processes per recipe make may use. Defaults to the number of cores available on the build system. 
+Controls how many processes per recipe make may use. Defaults to the number of cores available on the build system.
+
+## Adding custom layers
+It is possible to add custom layers to the build system. This can be done globally and per machine. To add a layer globally, edit conf/bblayers-ext.conf. To add a machine-specific layer, edit conf/bblayers-${MACHINE}-ext.conf. Assuming that an additional layer is available at ${HOME}/custom-layer, the entry to add to the file will look like this:
+  BBLAYERS =+ "${HOME}/custom-layer"
+
+## Adding custom options
+It is possible to tweak a lot more options than those used by the Makefile by editing conf/local-ext.conf or conf/local-${MACHINE}-ext.conf.
+
