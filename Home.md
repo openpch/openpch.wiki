@@ -7,7 +7,7 @@ OpenPCH is based on the OpenEmbedded build framework, which uses BitBake to tran
 The current version, OpenPCH 1.0.0, is based on the Yocto Project, release 1.5.1 ”Dora”, an umbrella project for OpenEmbedded and related tools.
 
 ## Target audience
-Developers familiar with previous versions of OpenDreambox or OpenEmbedded in general.
+Developers familiar with Yocto/OpenEmbedded in general.
 
 ## <a name="supported_products"></a>Supported products
 The current version includes support for the following products:
@@ -93,7 +93,7 @@ It is highly recommended to use Linux to build OpenPCH. In theory, any recent di
 * Debian 7.6 ”Wheezy” [i386, amd64]
 * Ubuntu 14.04.1 LTS ”Trusty Tahr” [amd64]
 
-# Building OpenDreambox
+# Building OpenPCH
 
 In the top level directory, there is a Makefile, which is used to set up build directories and to fetch or update all used repositories. The Makefile can be influenced by environment variables, either by specifing them on the command-line or by storing them in a file called conf/make.conf. It is not recommended to edit the Makefile directly in order to avoid conflicts with future updates.
 
@@ -181,7 +181,7 @@ The script needs to know the target machine, which can be one of the supported p
 ```bash
 source cross-compile.env c200
 ```
-The script may be called from any location, but must reside inside the OpenDreambox Git tree. You may want to create a symlink to cross-compile.env somewhere in your PATH.
+The script may be called from any location, but must reside inside the OpenPCH Git tree. You may want to create a symlink to cross-compile.env somewhere in your PATH.
 
 ## Coding style
 Run `scripts/do_stylize.sh` on new recipes to ensure proper coding style. 
