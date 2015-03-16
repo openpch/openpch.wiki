@@ -1,6 +1,6 @@
 # Introduction
 
-This document briefly describes the OpenPCH distribution, an embedded Linux distribution for Popcorn Hours Set-Top-Boxes manufactured by Syabas Technology.
+This document briefly describes the OpenPCH distribution, an embedded Linux distribution for Popcorn Hour Set-Top-Boxes manufactured by Syabas Technology.
 
 OpenPCH is based on the OpenEmbedded build framework, which uses BitBake to transform build instructions into distributable software packages.
 
@@ -74,7 +74,7 @@ This directory contains:
 * Recipes for software versions newer than those available from OpenEmbedded
 
 ### meta-pch-bsp
-The directory meta-pch-bsp contains Board Support Packages (BSP) for the supported PopcornHours models. This includes:
+The directory meta-pch-bsp contains Board Support Packages (BSP) for the supported Popcorn Hour models. This includes:
 * Machine specific overrides
 * The Linux kernel
 
